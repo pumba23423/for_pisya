@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для тебя ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #f9c5d1, #c2e9fb);
+            color: #5a4a4a;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 10px;
+        }
+
+        .screen {
+            display: none;
+            background: rgba(255,255,255,0.95);
+            border-radius: 25px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        /* СТРАНИЦА С ТЕКСТОМ - исправлено */
+        #textScreen {
+            margin-top: 5px;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* СТРАНИЦА С ГАЛЕРЕЕЙ - исправлено */
+        #galleryScreen {
+            margin-top: 5px;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-box {
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .password-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 15px;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            border: 2px solid #ffccd5;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px;
+            width: 100%;
+            border-radius: 25px;
+            border: none;
+            background: linear-gradient(to right, #ff7eb3, #ff758c);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .error-message {
+            color: #ff4d6d;
+            margin-top: 15px;
+            display: none;
+            font-weight: bold;
+        }
+
+        .gallery {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-grow: 1;
+            margin-top: 10px;
+        }
+
+        .media {
+            width: 300px;
+            height: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+            background: black;
+        }
+
+            /* ОБРЕЗКА ФОТО И ВИДЕО - ТОЧНО ОДИНАКОВАЯ ВЫСОТА */
+            .media img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+
+            .media video {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+
+        .arrow {
+            font-size: 35px;
+            background: none;
+            border: none;
+            color: #ff7eb3;
+            cursor: pointer;
+            height: 50px;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-btn {
+            background: #ffccd5;
+            color: #5a4a4a;
+            padding: 10px 25px;
+            border-radius: 20px;
+            border: none;
+            margin-bottom: 15px;
+            align-self: flex-start;
+        }
+        .love {
+            color: #ff5d8f;
+            font-weight: 600;
+        }
+        .text-content {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            font-family: 'Playfair Display', serif; /* красивый шрифт */
+            font-size: 1.3rem; /* уменьшили на 2 пункта */
+            line-height: 1.9;
+            letter-spacing: 0.3px;
+            color: #4a2c2a;
+        }
+
+            .text-content h1 {
+                font-size: 1.8rem; /* немного меньше */
+                margin-bottom: 20px;
+            }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 500px) {
+            .text-content {
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+
+                .text-content h1 {
+                    font-size: 1.5rem;
+                }
+        }
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 5px;
+            font-family: 'Playfair Display', serif; /* красивый шрифт */
+            font-size: 1.5rem; /* чуть меньше, чем было */
+            line-height: 2;
+            letter-spacing: 0.3px;
+            color: #4a2c2a;
+        }
+
+            .text-content h1 {
+                font-size: 2rem;
+                margin-bottom: 20px;
+            }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 500px) {
+            .text-content {
+                font-size: 1.3rem;
+                line-height: 1.8;
+            }
+
+                .text-content h1 {
+                    font-size: 1.7rem;
+                }
+        }
+        /* Адаптивность для мобильных */
+        @media (max-width: 500px) {
+            .text-content {
+                font-size: 1.5rem;
+                line-height: 2;
+            }
+
+                .text-content h1 {
+                    font-size: 2rem;
+                }
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ ГАЛЕРЕИ */
+        .gallery-container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .gallery-container h2 {
+                margin-top: 0;
+            }
+
+        /* Гарантируем одинаковую высоту */
+        .media-frame {
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 500px) {
+            .media {
+                width: 250px;
+                height: 250px;
+            }
+
+            .media-frame {
+                height: 250px;
+            }
+
+            #textScreen,
+            #galleryScreen {
+                min-height: 85vh;
+                padding: 15px;
+            }
+
+            .gallery {
+                gap: 5px;
+            }
+
+            .arrow {
+                font-size: 25px;
+                height: 40px;
+                width: 40px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .media {
+                width: 200px;
+                height: 200px;
+            }
+
+            .media-frame {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🔐 ПАРОЛЬ -->
+    <div id="login-wrapper">
+        <div class="container screen active" id="login">
+            <div class="login-box">
+                <h2>Для моего любимого котика❤️</h2>
+                <input id="passwordInput" class="password-input" placeholder="ДДММГГ" maxlength="8">
+                <button onclick="checkPassword()">Открыть</button>
+                <div class="error-message" id="errorMessage">
+                    Ну ты и дурочка, 12.06.24
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📝 ТЕКСТ -->
+    <div class="container screen" id="textScreen">
+        <div class="text-content">
+            <h1>С днём рождения котик ❤️</h1>
+            <p>
+                Котик, ты стала совсем большой❤️ Я поздравляю тебя с твоим днем❤️
+            </p>
+            <p>
+                Ты знаешь, что я не особо умею писать большие тексты, но сегодня я буду писать то, что я чувствую❤️ За все это время ты стала для меня самым родным человеком❤️ Я помню все наши моменты из жизни, все наши победы и поражения, слезы и радость❤️
+            </p>
+            <p>
+                Для меня ты стала именно тем человеком, которому я хочу поделиться всеми своими тревогами и победами, тем человеком, с кем я хочу прожить дальнейшую жизнь❤️ Я помню, как начинались наши отношения, как ты не могла мне полностью доверять и мы с тобой по-тихоньку, по кирпичикам строили наши отношения❤️ Мы с тобой смогли, осталось совсем чуть-чуть, и мы осуществим нашу с тобой мечту❤️ Я знаю, ты у меня большая умничка❤️ Ты через многое уже прошла и многое будет впереди, но я всегда буду рядом с тобой❤️
+            </p>
+            <p>
+                Всегда буду поддерживать тебя, помогать тебе, буду всегда рядом❤️ Утешу своего маленького котика, обогрею и успокою❤️ Я тебя очень сильно люблю❤️ Больше всего на свете❤️ Я всегда буду защищать свою маленькую принцессу от всех ненастей и разочарований❤️ Ты говорила, что мы маленькая команда, я верю этому❤️ Вместе нам все по плечу, любые невзгоды и падения❤️ Когда мы вместе, я знаю, мы сможем многого добиться и достичь❤️ Главное — это всегда быть рядом, помогать друг другу, и у нас все получится❤️ Ты стала тем, кого я могу назвать домом❤️ С кем я хочу проводить все свое время❤️ Я люблю тебя больше всего на свете❤️ Своего маленького милого котеночка❤️
+            </p>
+            <p>
+                Ты стала первой кого я могу с любовью и твердостью в своих словах назвать своей будующей женой❤️ Я тебя очень сильно люблю и уверен мы всего с тобой добьемся❤️
+            </p>
+            <p>
+                Этот сайт — маленький мир, созданный только для тебя❤️
+            </p>
+        </div>
+        <button onclick="openGallery()">Смотреть воспоминания</button>
+    </div>
+
+    <!-- 📸 ГАЛЕРЕЯ -->
+    <div class="container screen" id="galleryScreen">
+        <div class="gallery-container">
+            <button class="back-btn" onclick="back()">Назад</button>
+            <h2>Наши моменты, проведенные вместе💖</h2>
+
+            <div class="gallery">
+                <button class="arrow" onclick="prev()">❮</button>
+                <div class="media">
+                    <div class="media-frame">
+                        <div id="mediaBox"></div>
+                    </div>
+                </div>
+                <button class="arrow" onclick="next()">❯</button>
+            </div>
+        </div>
+    </div>
+
+    <audio id="music" src="music1.mp3" loop></audio>
+
+    <script>
+        const PASSWORD = "12.06.24";
+        const passwordInput = document.getElementById("passwordInput");
+        const errorMessage = document.getElementById("errorMessage");
+        const music = document.getElementById("music");
+        music.volume = 0.3;
+
+        /* АВТО ТОЧКИ */
+        passwordInput.addEventListener("input", () => {
+            let v = passwordInput.value.replace(/\D/g, "").slice(0, 6);
+            if (v.length > 2) v = v.slice(0, 2) + "." + v.slice(2);
+            if (v.length > 5) v = v.slice(0, 5) + "." + v.slice(5);
+            passwordInput.value = v;
+        });
+
+        /* ЭКРАНЫ */
+        function show(id) {
+            document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+
+        /* ПРОВЕРКА ПАРОЛЯ */
+        function checkPassword() {
+            if (passwordInput.value === PASSWORD) {
+                show("textScreen");
+                music.play();
+                renderMedia();
+            } else {
+                errorMessage.style.display = "block";
+                passwordInput.value = "";
+            }
+        }
+
+        /* МЕДИА */
+        const mediaFiles = [];
+        for (let i = 1; i <= 40; i++) {
+            mediaFiles.push({ type: "image", src: `photo_${i}.jpg` });
+        }
+        mediaFiles.push({ type: "video", src: "video1.mp4" });
+
+        let index = 0;
+        let autoSwitch = null;
+
+        function renderMedia() {
+            const box = document.getElementById("mediaBox");
+            box.innerHTML = "";
+
+            const item = mediaFiles[index];
+            let el;
+
+            if (item.type === "image") {
+                el = document.createElement("img");
+                el.src = item.src;
+            } else {
+                el = document.createElement("video");
+                el.src = item.src;
+                el.controls = true;
+            }
+
+            // Гарантируем одинаковую высоту
+            el.style.width = "100%";
+            el.style.height = "100%";
+            el.style.objectFit = "cover";
+
+            box.appendChild(el);
+        }
+
+        /* НАВИГАЦИЯ */
+        function next() {
+            index = (index + 1) % mediaFiles.length;
+            renderMedia();
+        }
+
+        function prev() {
+            index = (index - 1 + mediaFiles.length) % mediaFiles.length;
+            renderMedia();
+        }
+
+        function openGallery() {
+            show("galleryScreen");
+            startAutoSwitch();
+        }
+
+        function back() {
+            show("textScreen");
+            clearInterval(autoSwitch);
+        }
+
+        function startAutoSwitch() {
+            if (autoSwitch) clearInterval(autoSwitch);
+
+            autoSwitch = setInterval(() => {
+                // если текущий элемент — видео, ничего не делаем
+                if (mediaFiles[index].type === "video") return;
+
+                let nextIndex = index;
+
+                // ищем следующую КАРТИНКУ
+                do {
+                    nextIndex = (nextIndex + 1) % mediaFiles.length;
+                } while (mediaFiles[nextIndex].type === "video");
+
+                index = nextIndex;
+                renderMedia();
+            }, 6000); // 6 секунд
+        }
+
+    </script>
+
+</body>
+</html>
